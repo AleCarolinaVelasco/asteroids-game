@@ -42,3 +42,10 @@ jobs:
             echo ""
             echo "Archivos Markdown (.md) encontrados:"
             find Velasco-Alejandra -type f -name "*.md" | sort
+
+
+      - name: 4. Despliegue simulado
+        run: |
+            chmod +x scripts/index.sh
+            bash scripts/index.sh
+
