@@ -1,7 +1,7 @@
 name: Pipeline DevOps
 
 on:
-  workflow_dispatch:
+    workflow_dispatch:
 
 jobs:
   pipeline-ci:
@@ -9,11 +9,23 @@ jobs:
     steps:
       - name: 1. Informacion del repositorio y workflow
         run: |
-          echo "=== 5.1 INFORMACION ==="
-          echo "Actor: ${{ github.actor }}"
-          echo "Repositorio: ${{ github.repository }}"
-          echo "Propietario: ${{ github.repository_owner }}"
-          echo "Rama activa: ${{ github.ref_name }}"
-          echo "SHA del commit: ${{ github.sha }}"
-          echo "Run ID: ${{ github.run_id }}"
-          echo "Workflow: ${{ github.workflow }}"
+            echo "=== 5.1 INFORMACION ==="
+            echo "Actor: ${{ github.actor }}"
+            echo "Repositorio: ${{ github.repository }}"
+            echo "Propietario: ${{ github.repository_owner }}"
+            echo "Rama activa: ${{ github.ref_name }}"
+            echo "SHA del commit: ${{ github.sha }}"
+            echo "Run ID: ${{ github.run_id }}"
+            echo "Workflow: ${{ github.workflow }}"
+
+
+      - name: 2. Informacion del sistema y entorno
+        run: |
+            echo " 5.2 SISTEMA "
+            echo "Fecha: $(date +%Y-%m-%d)"
+            echo "Hora UTC: $(date -u +%H:%M:%S)"
+            echo "Sistema operativo: $(uname -o)"
+            echo "Kernel: $(uname -r)"
+            echo "Arquitectura: $(uname -m)"
+            echo "Hostname: $(hostname)"
+            echo "Directorio actual: $(pwd)"
